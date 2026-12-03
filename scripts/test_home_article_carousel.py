@@ -75,7 +75,7 @@ class CarouselTests(unittest.TestCase):
  def test_chaitanyapur_spotlight_uses_credited_illustration(self):
   from unittest.mock import patch
   with patch('home_article_carousel.spotlight_article',return_value=('chaitanyapur','Chaitanyapur','assets/places/chaitanyapur-connections.svg')):
-   for lang,credit in (('en','AI illustration'),('bn','এআই-নির্মিত চিত্র')):
+   for lang,credit in (('en','Illustration'),('bn','চিত্রায়ণ')):
     markup=render_spotlight(lang,PAGES)
     self.assertIn('assets/places/chaitanyapur-spotlight.webp',markup)
     self.assertIn(credit,markup)
