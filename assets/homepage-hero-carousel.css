@@ -20,3 +20,6 @@
 @media(min-width:900px){.home-article-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:600px) and (max-width:899px){.home-article-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:599px){.home-article-track{grid-template-columns:minmax(0,1fr)}.home-article-title{font-size:22px;padding:45px 18px 16px}.spotlight-label{top:12px;left:12px}}
+
+.spotlight-illustration-credit{position:absolute;top:18px;right:18px;padding:5px 8px;background:#263b30;color:#fff;font-size:11px;line-height:1.35}
+@media(max-width:599px){.spotlight-illustration-credit{top:12px;right:12px}}

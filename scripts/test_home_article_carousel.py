@@ -72,6 +72,15 @@ class CarouselTests(unittest.TestCase):
   self.assertEqual(spotlight_article(sample,history,{'article_id':None})[0],'new')
   self.assertEqual(spotlight_article(sample,history,{'article_id':'old'})[0],'old')
   with self.assertRaises(ValueError):spotlight_article(sample,history,{'article_id':'invalid'})
+ def test_chaitanyapur_spotlight_uses_credited_illustration(self):
+  from unittest.mock import patch
+  with patch('home_article_carousel.spotlight_article',return_value=('chaitanyapur','Chaitanyapur','assets/places/chaitanyapur-connections.svg')):
+   for lang,credit in (('en','Illustration'),('bn','চিত্রায়ণ')):
+    markup=render_spotlight(lang,PAGES)
+    self.assertIn('assets/places/chaitanyapur-spotlight.webp',markup)
+    self.assertIn(credit,markup)
+    self.assertNotIn('connections.svg',markup)
+  self.assertTrue((ROOT/'assets/places/chaitanyapur-spotlight.webp').is_file())
  def test_english_only_reading_targets_are_explicit_in_bengali(self):
   self.assertEqual(article_link('translation-electricity','bn'),('../translation-electricity.html',' hreflang="en"'))
  def test_responsive_cards_and_original_spotlight_frame_ratio(self):
