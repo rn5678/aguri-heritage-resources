@@ -86,9 +86,14 @@ def render_spotlight(lang, fixed):
     href,extra=article_link(key,lang)
     label='Spotlight of the Month' if lang=='en' else 'এ মাসের বিশেষ পাঠ'
     line=teasers(lang,fixed).get(key,title)
+    illustration=''
+    if key=='chaitanyapur':
+        image='assets/places/chaitanyapur-spotlight.webp'
+        credit='এআই-নির্মিত চিত্র' if lang=='bn' else 'AI illustration'
+        illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
     return (f'<div class="hero-art home-spotlight" data-home-spotlight data-article-id="{key}">'
             f'<a class="home-spotlight-link" href="{href}"{extra}><img src="{e(image)}" width="800" height="600" alt="" fetchpriority="high" decoding="async">'
-            f'<span class="spotlight-label">{label}</span><span class="home-article-title">{e(title)}'
+            f'<span class="spotlight-label">{label}</span>{illustration}<span class="home-article-title">{e(title)}'
             f'<span class="home-article-teaser">{e(line)}</span></span></a></div>')
 
 
