@@ -140,6 +140,20 @@
       "fingerprint": "65f7b96f0e416a676550f78a888c7bf078b7a7255a6cea02cdf69f5b0aea09b6",
       "updated": "2026-10-13"
     },
+    "bn/chaitanyapur": {
+      "baseline": {
+        "date": "2026-12-03",
+        "sources": [
+          {
+            "modified": "2026-12-03T11:06:10.404639+05:30",
+            "path": "content/bn/chaitanyapur.html"
+          }
+        ]
+      },
+      "date_basis": "editorial-content-change",
+      "fingerprint": "7c76bda396bd762f23908c0d4d017da1eeb553721488de912d0efd3ac6f5abb0",
+      "updated": "2026-12-03"
+    },
     "bn/contributor-terms": {
       "baseline": {
         "date": "2026-10-04",
@@ -207,8 +221,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "6255297accec137c1128a93f9c9f264afcb07a77aa8cc9264917812cdd51791c",
-      "updated": "2026-11-19"
+      "fingerprint": "030f86ad9ee0cfa4280c855a0635129992a485b26e5df0b0cefe1fde6e669554",
+      "updated": "2026-12-03"
     },
     "bn/history": {
       "baseline": {
@@ -916,6 +930,20 @@
       "fingerprint": "2a6d9be5f7d1c7aa8e44a55f9a30f0d98383e2a4237371c3b9b3b7adfd92da3a",
       "updated": "2026-10-04"
     },
+    "en/chaitanyapur": {
+      "baseline": {
+        "date": "2026-12-03",
+        "sources": [
+          {
+            "modified": "2026-12-03T11:06:10.399135+05:30",
+            "path": "content/chaitanyapur.html"
+          }
+        ]
+      },
+      "date_basis": "editorial-content-change",
+      "fingerprint": "48942fe2aba9064ebc12532b774723a73e896d13fbff95091b3512f2ef9f5f77",
+      "updated": "2026-12-03"
+    },
     "en/contributor-terms": {
       "baseline": {
         "date": "2026-10-04",
@@ -983,8 +1011,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "fa013b8a3078d8b44c8b2b00ccd6dd4e5504c25d1b3b2eb48dccab2ac97b9a94",
-      "updated": "2026-11-19"
+      "fingerprint": "587cae63d0e03af61a3c6a489d32056258a46b4d1bc9e8bbc99b25c5637c7c73",
+      "updated": "2026-12-03"
     },
     "en/history": {
       "baseline": {

@@ -2195,5 +2195,113 @@
     "label": "ফুটবলজীবন সম্পর্কে প্রতিবেদন ও সাক্ষাৎকার",
     "detail": "সন্দীপ নন্দীর জীবনীর সূত্র; তারিখ, পুরস্কার ও প্রকাশিত স্মৃতিচারণের জন্য সংশ্লিষ্ট অনুচ্ছেদে উদ্ধৃত।",
     "status": "২০২৬ সালের নভেম্বরে পর্যালোচিত জীবনীর জন্য পড়া হয়েছে। এই সূত্রগুলি তাঁর ফুটবলজীবনের তথ্য দেয়, পারিবারিক ইতিহাসের নয়।"
+  },
+  "chaitanyapur-village-register": {
+    "title": "পশ্চিমবঙ্গ জনস্বাস্থ্য কারিগরি দপ্তরের গ্রামতালিকা",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "পূর্ব বর্ধমানের মঙ্গলকোট ব্লকের শিমুলিয়া-১-এ দুই গ্রামের নাম রয়েছে।",
+    "status": "পূর্ব বর্ধমানের মঙ্গলকোট ব্লকের শিমুলিয়া-১-এ দুই গ্রামের নাম রয়েছে।",
+    "url": "https://maps.wbphed.gov.in/house_hold-2020/report/slssc-village/335",
+    "articleOnly": true
+  },
+  "chaitanyapur-shaileshwar": {
+    "title": "স্বপনকুমার ঠাকুর, ‘শিব ও উমার বিয়ের দিনটিই মহাশিবরাত্রি’ (২০১৯)",
+    "kind": "scholarship",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "আনন্দবাজার পত্রিকা, ৪ মার্চ ২০১৯। মঙ্গলকোটের চৈতন্যপুরে শৈলেশ্বর ও মেলার উল্লেখ আছে।",
+    "status": "আনন্দবাজার পত্রিকা, ৪ মার্চ ২০১৯। মঙ্গলকোটের চৈতন্যপুরে শৈলেশ্বর ও মেলার উল্লেখ আছে।",
+    "url": "https://www.anandabazar.com/amp/editorial/the-wedding-day-of-shin-and-paroti-is-known-as-shivratri-1.961327",
+    "articleOnly": true
+  },
+  "chaitanyapur-patni": {
+    "title": "বঙ্গীয় পত্তনি তালুক বিধি, ১৮১৯",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "ভূমিকা ও ৩ ধারায় পত্তনি স্বত্ব এবং বর্ধমান রাজে তার সূত্রের বিবরণ।",
+    "status": "ভূমিকা ও ৩ ধারায় পত্তনি স্বত্ব এবং বর্ধমান রাজে তার সূত্রের বিবরণ।",
+    "url": "https://www.indiacode.nic.in/bitstream/123456789/15667/1/the_bengal_patni_taluks_regulation%2C_1819_.pdf#page=1",
+    "articleOnly": true
+  },
+  "chaitanyapur-datta": {
+    "title": "সুব্রত দত্ত, ‘দত্ত বাড়ির জগদ্ধাত্রী (রাণীর পূজা)’",
+    "kind": "community",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "পেজ ফোরে প্রকাশিত পারিবারিক স্মৃতিচারণ। রানি দেবীর পিতৃগ্রামের নাম আছে, রায় পরিবারের শাখার নাম নেই।",
+    "status": "পেজ ফোরে প্রকাশিত পারিবারিক স্মৃতিচারণ। রানি দেবীর পিতৃগ্রামের নাম আছে, রায় পরিবারের শাখার নাম নেই।",
+    "url": "https://pagefournews.com/jagaddhatri-ranis-puja-at-the-datta-household-by-subrata-datta/",
+    "articleOnly": true
+  },
+  "chaitanyapur-mathrun-school": {
+    "title": "মাথরুণ নবীনচন্দ্র ইনস্টিটিউশনের পত্রশীর্ষ",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "মঙ্গলকোট সরকারি সাধারণ ডিগ্রি কলেজের সহযোগিতা-সংক্রান্ত নথি, পিডিএফ পৃ. ১০। বিদ্যালয়ের প্রতিষ্ঠা ১৯০০ বলে লেখা আছে।",
+    "status": "মঙ্গলকোট সরকারি সাধারণ ডিগ্রি কলেজের সহযোগিতা-সংক্রান্ত নথি, পিডিএফ পৃ. ১০। বিদ্যালয়ের প্রতিষ্ঠা ১৯০০ বলে লেখা আছে।",
+    "url": "https://mangalkotegovtcollege.org/wp-content/uploads/2024/07/1.QCA_06.01.23_Mathrun-High-School-2.pdf#page=10",
+    "articleOnly": true
+  },
+  "chaitanyapur-mathrun-gazette": {
+    "title": "ক্যালকাটা গেজেট, ১৫ জানুয়ারি ১৯০৮",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "মুদ্রিত পৃ. ৭২, ১৯০৭ সালের বৃত্তির ফলাফলে “Mathrun H.E.”।",
+    "status": "মুদ্রিত পৃ. ৭২, ১৯০৭ সালের বৃত্তির ফলাফলে “Mathrun H.E.”।",
+    "url": "https://egazette.servantsofknowledge.in/details/in.gazette.westbengal.1908.10268/",
+    "articleOnly": true
+  },
+  "chaitanyapur-mallik": {
+    "title": "বাংলাপিডিয়া, ‘মল্লিক, কুমুদরঞ্জন’",
+    "kind": "scholarship",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "মল্লিকের প্রধান শিক্ষকতা ও নজরুলের ছাত্রত্বের উল্লেখ আছে; প্রথম প্রধান শিক্ষক কে ছিলেন, তা প্রতিষ্ঠিত হয় না।",
+    "status": "মল্লিকের প্রধান শিক্ষকতা ও নজরুলের ছাত্রত্বের উল্লেখ আছে; প্রথম প্রধান শিক্ষক কে ছিলেন, তা প্রতিষ্ঠিত হয় না।",
+    "url": "https://en.banglapedia.org/index.php?title=Mallik,_Kumudranjan",
+    "articleOnly": true
+  },
+  "chaitanyapur-soas": {
+    "title": "ইন্দ্রাণী চট্টোপাধ্যায়, Slavery and the Household in Bengal, 1770–1880",
+    "kind": "scholarship",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "সোয়াসের গবেষণাপত্র, মুদ্রিত পৃ. ৩৭, টীকা ১৩৬। মাথরুণের সূত্রে সোমেন্দ্রচন্দ্র নন্দীর পারিবারিক ইতিহাস উদ্ধৃত।",
+    "status": "সোয়াসের গবেষণাপত্র, মুদ্রিত পৃ. ৩৭, টীকা ১৩৬। মাথরুণের সূত্রে সোমেন্দ্রচন্দ্র নন্দীর পারিবারিক ইতিহাস উদ্ধৃত।",
+    "url": "https://eprints.soas.ac.uk/29751/1/10752723.pdf#page=45",
+    "articleOnly": true
+  },
+  "chaitanyapur-murshidabad": {
+    "title": "ভারতের জনগণনা, ১৯৫১, মুর্শিদাবাদ জেলা হ্যান্ডবুক",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "পরিশিষ্ট ১, মুদ্রিত পৃ. xlix-এ নবীনচন্দ্র ও কাশিমবাজারের উত্তরাধিকার; কৃষ্ণনাথ কলেজে মণীন্দ্রচন্দ্রের সহায়তার কথাও রয়েছে।",
+    "status": "পরিশিষ্ট ১, মুদ্রিত পৃ. xlix-এ নবীনচন্দ্র ও কাশিমবাজারের উত্তরাধিকার; কৃষ্ণনাথ কলেজে মণীন্দ্রচন্দ্রের সহায়তার কথাও রয়েছে।",
+    "url": "https://censusindia.gov.in/nada/index.php/catalog/30076/download/33257/41833_1951_MUR.pdf#page=57",
+    "articleOnly": true
+  },
+  "chaitanyapur-tili": {
+    "title": "অংশুমান চক্রবর্তী, ‘A Sociological Study of the Tili Community in West Bengal’",
+    "kind": "scholarship",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "এনএসওইউ জার্নাল অব সোশ্যাল সায়েন্সেস ৩(১), ডিসেম্বর ২০২২, পৃ. ১৫। তিলি আন্দোলনে নন্দীর নেতৃত্ব ও ১৯০১ সালে বঙ্গীয় তিলি জাতি সম্মিলনী গঠনে তাঁর উদ্যোগের উল্লেখ।",
+    "status": "এনএসওইউ জার্নাল অব সোশ্যাল সায়েন্সেস ৩(১), ডিসেম্বর ২০২২, পৃ. ১৫। তিলি আন্দোলনে নন্দীর নেতৃত্ব ও ১৯০১ সালে বঙ্গীয় তিলি জাতি সম্মিলনী গঠনে তাঁর উদ্যোগের উল্লেখ।",
+    "url": "https://soss.wbnsou.ac.in/journals/SoSS/2022/7_Angshuman_Chakraborty.pdf#page=5",
+    "articleOnly": true
+  },
+  "chaitanyapur-ganapati": {
+    "title": "গণপতি পাঁজা, ‘Notes on the Ætiology of Some Skin Diseases Met with in the Tropics’ (১৯২৪)",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "ইন্ডিয়ান মেডিক্যাল গেজেট। গণপতির চর্মরোগ গবেষণার সমকালীন প্রকাশনা।",
+    "status": "ইন্ডিয়ান মেডিক্যাল গেজেট। গণপতির চর্মরোগ গবেষণার সমকালীন প্রকাশনা।",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5172776/",
+    "articleOnly": true
+  },
+  "chaitanyapur-dhanapati": {
+    "title": "প্রেসিডেন্সি কলেজের প্রাতিষ্ঠানিক নথির সমীক্ষা",
+    "kind": "primary",
+    "label": "চৈতন্যপুরের তথ্যসূত্র",
+    "detail": "ব্রিটিশ লাইব্রেরির এন্ডেঞ্জার্ড আর্কাইভস প্রোগ্রাম, EAP1230, পিডিএফ পৃ. ৯৮। ধনপতি পাঁজা চিকিৎসক হিসেবে উল্লিখিত।",
+    "status": "ব্রিটিশ লাইব্রেরির এন্ডেঞ্জার্ড আর্কাইভস প্রোগ্রাম, EAP1230, পিডিএফ পৃ. ৯৮। ধনপতি পাঁজা চিকিৎসক হিসেবে উল্লিখিত।",
+    "url": "https://eap.bl.uk/sites/default/files/2022-10/EAP1230%20Institutional%20Documents%20Survey_0.pdf#page=98",
+    "articleOnly": true
   }
 }
