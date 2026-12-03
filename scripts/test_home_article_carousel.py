@@ -29,12 +29,15 @@ class CarouselTests(unittest.TestCase):
    for section in ('quick-links','welcome','resources','invitation'):self.assertIn('class="'+section+'"',s)
  def test_curated_artwork_replaces_dense_charts_and_reading_scans(self):
   expected={'origins':'assets/page-artworks/origins-armoured.webp',
-   'military-settlers-bengal':'assets/military-settlers/header.webp'}
+   'military-settlers-bengal':'assets/military-settlers/header.webp',
+   'chaitanyapur':'assets/places/chaitanyapur-connections.svg'}
   for slug in ('journal-autobiography','electricity','prabasi-book-review'):
    expected['translation-'+slug]='assets/page-artworks/translation-'+slug+'.webp'
   for lang in ('en','bn'):
    images={k:image for k,_,image in articles(lang,PAGES)}
-   for key,image in expected.items(): self.assertEqual(images[key],image)
+   for key,image in expected.items():
+    if key=='chaitanyapur' and lang=='bn':image=image.replace('.svg','-bn.svg')
+    self.assertEqual(images[key],image)
    self.assertEqual(images['person-sandip-nandy'],'assets/people/sandip-nandy.jpg')
  def test_bilingual_teasers_and_localized_future_fallback(self):
   import json
@@ -54,7 +57,11 @@ class CarouselTests(unittest.TestCase):
   for rule in ('white-space:nowrap','text-overflow:ellipsis','font-size:13px'):self.assertIn(rule,css)
  def test_fixed_spotlight_uses_publication_not_recent_edit(self):
   rows=articles('en',PAGES)
-  self.assertEqual(spotlight_article(rows)[0],'aguri-working-lives-colonial-india')
+  import json
+  history=json.loads((ROOT/'content/page-history.json').read_text())['pages']
+  config=json.loads((ROOT/'content/home-spotlight.json').read_text())
+  expected=config.get('article_id') or max((history.get('en/'+key,{}).get('baseline',{}).get('date',''),key) for key,_,_ in rows)[1]
+  self.assertEqual(spotlight_article(rows)[0],expected)
   for lang in ('en','bn'):
    hero=render_spotlight(lang,PAGES)
    self.assertEqual(hero.count('data-home-spotlight'),1)

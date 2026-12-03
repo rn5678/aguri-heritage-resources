@@ -135,7 +135,8 @@ def render_page(key,label,title,desc,frag,lang,sources,page_labels,history,edito
   note_items=''
   for n,sid in enumerate(citations,1):
    s=sources[sid]
-   note_items+=f'<li id="note-{n}"><a href="{escape(s["url"],quote=True)}">{escape(s["title"])}</a>. {escape(s["status"])} <a class="text-link" href="bibliography.html#source-{sid}">{t("Source details")}</a></li>'
+   details_link='' if s.get('articleOnly') else f' <a class="text-link" href="bibliography.html#source-{sid}">{t("Source details")}</a>'
+   note_items+=f'<li id="note-{n}"><a href="{escape(s["url"],quote=True)}">{escape(s["title"])}</a>. {escape(s["status"])}{details_link}</li>'
   notes=f'<section class="notes" aria-labelledby="notes-heading"><p class="eyebrow">{t("Read further")}</p><h2 id="notes-heading">{t("Notes & sources")}</h2><ol>{note_items}</ol></section>'
  # Track editorial content before adding dates, citations or shared page furniture.
  updated=history.updated(key,lang,title,desc,frag+notes) if key not in ('404','contact','contribute','review') else None

@@ -400,3 +400,8 @@ html[lang=bn] .share-link{font-size:15px}
             mask:url(watermarks/nava-kailash.svg) left center / contain no-repeat;
   }
 }
+
+/* Village connections within the Chaitanyapur Places article. */
+.prose .village-connections { max-width: 40rem; margin: 1rem auto 1.25rem; }
+.prose .village-connections img { display: block; width: 100%; height: auto; }
+.prose .village-connections figcaption { margin-top: .5rem; font-size: .9rem; }
