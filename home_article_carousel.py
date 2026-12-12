@@ -91,6 +91,9 @@ def render_spotlight(lang, fixed):
         image='assets/places/chaitanyapur-spotlight.webp'
         credit='চিত্রায়ণ' if lang=='bn' else 'Illustration'
         illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
+    elif key=="durgagram-datta-book-review":
+        credit = "ছবি: সুব্রত দত্তের বই থেকে" if lang=="bn" else "Photo from Subrata Datta’s book"
+        illustration = f'<span class="spotlight-illustration-credit">{e(credit)}</span>'
     return (f'<div class="hero-art home-spotlight" data-home-spotlight data-article-id="{key}">'
             f'<a class="home-spotlight-link" href="{href}"{extra}><img src="{e(image)}" width="800" height="600" alt="" fetchpriority="high" decoding="async">'
             f'<span class="spotlight-label">{label}</span>{illustration}<span class="home-article-title">{e(title)}'
