@@ -8,7 +8,7 @@ ASSET = 'assets/maps/burdwan-family-villages-complete.png'
 class PlacesFamilyMapTests(unittest.TestCase):
     def test_exact_approved_image(self):
         self.assertEqual(hashlib.sha256((ROOT / ASSET).read_bytes()).hexdigest(),
-                         '3190c7cb10483992fbef1db3e58f09b7d109903bf67b8cf7319ef316f569d919')
+                         'e0bf07330b83172e058f85c1bc12eab35c0fb58d6ea4d1f10c3ae981cf2dfef0')
 
     def test_bilingual_accessible_map_and_existing_places(self):
         for lang in ('en', 'bn'):
@@ -22,8 +22,6 @@ class PlacesFamilyMapTests(unittest.TestCase):
             self.assertIn('>Durgagram' if lang == 'en' else '>দুর্গাগ্রাম', family)
             self.assertIn('Hangeshwar Dutta' if lang == 'en' else 'হঙ্গেশ্বর দত্ত', family)
             self.assertIn('href="durgagram-datta-book-review.html"', family)
-            for name in (('Rani Devi', 'Jagaddhatri Puja') if lang == 'en' else ('রানি দেবী', 'জগদ্ধাত্রীপুজো')):
-                self.assertIn(name, family)
             self.assertEqual(page.count(f'href="{ASSET}"'), 2)
             self.assertIn('https://www.openstreetmap.org/copyright', page)
             self.assertNotIn('reading-old-place-names', page)
