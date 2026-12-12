@@ -81,6 +81,14 @@ class CarouselTests(unittest.TestCase):
     self.assertIn(credit,markup)
     self.assertNotIn('connections.svg',markup)
   self.assertTrue((ROOT/'assets/places/chaitanyapur-spotlight.webp').is_file())
+ def test_durgagram_spotlight_fills_crop_without_changing_other_articles(self):
+  from unittest.mock import patch
+  with patch('home_article_carousel.spotlight_article',return_value=('durgagram-datta-book-review','Durgagram','assets/places/durgagram/chandra-pukur.webp')):
+   for lang in ('en','bn'):
+    self.assertIn('data-article-id="durgagram-datta-book-review"',render_spotlight(lang,PAGES))
+  css=(ROOT/'assets/homepage-hero-carousel.css').read_text()
+  self.assertIn('data-article-id="durgagram-datta-book-review"] .home-spotlight-link img{object-fit:cover;object-position:50% 82%}',css)
+  self.assertIn('object-fit:contain;background:#f4f1e9',css)
  def test_english_only_reading_targets_are_explicit_in_bengali(self):
   self.assertEqual(article_link('translation-electricity','bn'),('../translation-electricity.html',' hreflang="en"'))
  def test_responsive_cards_and_original_spotlight_frame_ratio(self):
