@@ -8,7 +8,7 @@ ASSET = 'assets/maps/burdwan-family-villages-complete.png'
 class PlacesFamilyMapTests(unittest.TestCase):
     def test_exact_approved_image(self):
         self.assertEqual(hashlib.sha256((ROOT / ASSET).read_bytes()).hexdigest(),
-                         '5bdb74e2496891b5e68e380059738d089b90b77dcd6cd1a9bfc70e229d76a2ef')
+                         '18164366b59bb5da4ebf1c6a7841a990046763721d22f1dfe2f03c5782ae13d1')
 
     def test_bilingual_accessible_map_and_existing_places(self):
         for lang in ('en', 'bn'):
@@ -18,6 +18,7 @@ class PlacesFamilyMapTests(unittest.TestCase):
             self.assertIn(f'src="{ASSET}"', page)
             self.assertIn('width="5280" height="6380"', page)
             self.assertIn('loading="lazy"', page)
+            self.assertIn("খানো" if lang == "bn" else "Khano", page.split('alt="', 1)[1].split('"', 1)[0])
             family = page.split('id="family-villages-map"', 1)[1].split('</section>', 1)[0]
             caption = family.split('<figcaption>', 1)[1].split('</figcaption>', 1)[0]
             self.assertEqual(caption.count('<p>'), 1)
