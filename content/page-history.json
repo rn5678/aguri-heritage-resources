@@ -192,8 +192,8 @@
           }
         ]
       },
-      "date_basis": "source-mtime-baseline",
-      "fingerprint": "915de6745aebbf21abf4d9da88928bf82cec2f3826196fc865d3dcdf351e83d1",
+      "date_basis": "editorial-content-change",
+      "fingerprint": "f102c8fa581f282f28f7fb2969723d8c743ecfd7c27edb9712c1a266fbd9c506",
       "updated": "2026-12-12"
     },
     "bn/faq": {
@@ -996,8 +996,8 @@
           }
         ]
       },
-      "date_basis": "source-mtime-baseline",
-      "fingerprint": "dec8fed8bd9b1d5dd03b86b8190afd2fb4da8b5c788edeaec3ca33bff4db6ac0",
+      "date_basis": "editorial-content-change",
+      "fingerprint": "12e7df223580d8f9c30c3f93c02640c24b722e5d47896cfe42105bc6ad3feabe",
       "updated": "2026-12-12"
     },
     "en/faq": {
