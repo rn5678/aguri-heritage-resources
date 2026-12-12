@@ -19,9 +19,11 @@ class PlacesFamilyMapTests(unittest.TestCase):
             self.assertIn('width="5280" height="6380"', page)
             self.assertIn('loading="lazy"', page)
             family = page.split('id="family-villages-map"', 1)[1].split('</section>', 1)[0]
-            self.assertIn('>Durgagram' if lang == 'en' else '>দুর্গাগ্রাম', family)
-            self.assertIn('Hangeshwar Dutta' if lang == 'en' else 'হঙ্গেশ্বর দত্ত', family)
-            self.assertIn('href="durgagram-datta-book-review.html"', family)
+            caption = family.split('<figcaption>', 1)[1].split('</figcaption>', 1)[0]
+            self.assertEqual(caption.count('<p>'), 1)
+            self.assertIn('https://www.openstreetmap.org/copyright', caption)
+            self.assertNotIn('durgagram-datta-book-review', caption)
+            self.assertNotIn('bangsha-parichay-aguri-origins', caption)
             self.assertEqual(page.count(f'href="{ASSET}"'), 2)
             self.assertIn('https://www.openstreetmap.org/copyright', page)
             self.assertNotIn('reading-old-place-names', page)
