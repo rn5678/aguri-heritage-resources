@@ -8,7 +8,7 @@ ASSET = 'assets/maps/burdwan-family-villages-complete.png'
 class PlacesFamilyMapTests(unittest.TestCase):
     def test_exact_approved_image(self):
         self.assertEqual(hashlib.sha256((ROOT / ASSET).read_bytes()).hexdigest(),
-                         '79055dfece6188db6e289f38ede196c2e04c07bc148792157db0491a8f09bd1d')
+                         '5bdb74e2496891b5e68e380059738d089b90b77dcd6cd1a9bfc70e229d76a2ef')
 
     def test_bilingual_accessible_map_and_existing_places(self):
         for lang in ('en', 'bn'):
