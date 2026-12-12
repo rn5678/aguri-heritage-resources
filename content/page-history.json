@@ -182,6 +182,20 @@
       "fingerprint": "b792be05c31b5aa5b7c07d69927a7b9b25775b1b272cf356bbfd5fa334a2efcc",
       "updated": "2026-11-18"
     },
+    "bn/durgagram-datta-book-review": {
+      "baseline": {
+        "date": "2026-12-12",
+        "sources": [
+          {
+            "modified": "2026-12-12T21:43:13.263837+05:30",
+            "path": "content/bn/durgagram-datta-book-review.html"
+          }
+        ]
+      },
+      "date_basis": "source-mtime-baseline",
+      "fingerprint": "915de6745aebbf21abf4d9da88928bf82cec2f3826196fc865d3dcdf351e83d1",
+      "updated": "2026-12-12"
+    },
     "bn/faq": {
       "baseline": {
         "date": "2026-11-10",
@@ -221,8 +235,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "33d7e39fb92693d3bf000b06f604614cd513fa673e92749392b0e315882bd006",
-      "updated": "2026-12-03"
+      "fingerprint": "12836b9241a3331d200a26ef579f4fb62f8428669ef517f556aee4bf04c27c8b",
+      "updated": "2026-12-12"
     },
     "bn/history": {
       "baseline": {
@@ -235,8 +249,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "d044fd5aad409de969321c60483758e460c8881bb22f8c2821511965b48a5ee4",
-      "updated": "2026-11-18"
+      "fingerprint": "3609eceb9f945724aeab2542405e6ed8fa72886dde1b8aac55500b90768f49b0",
+      "updated": "2026-12-12"
     },
     "bn/index": {
       "baseline": {
@@ -972,6 +986,20 @@
       "fingerprint": "0fb2b71e1611deb2d1145b18d8a6fd80477af10418236383ad51aca88618e448",
       "updated": "2026-11-18"
     },
+    "en/durgagram-datta-book-review": {
+      "baseline": {
+        "date": "2026-12-12",
+        "sources": [
+          {
+            "modified": "2026-12-12T21:43:13.260311+05:30",
+            "path": "content/durgagram-datta-book-review.html"
+          }
+        ]
+      },
+      "date_basis": "source-mtime-baseline",
+      "fingerprint": "dec8fed8bd9b1d5dd03b86b8190afd2fb4da8b5c788edeaec3ca33bff4db6ac0",
+      "updated": "2026-12-12"
+    },
     "en/faq": {
       "baseline": {
         "date": "2026-11-10",
@@ -1011,8 +1039,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "2e8f0aba971ba8e7f12993bc183464004ab57ad63ea2a1f4863dc7308e558662",
-      "updated": "2026-12-03"
+      "fingerprint": "79b5a342bd573c4e727528e683e6fdef00b9ea71637a9d930683f8667d1bc92d",
+      "updated": "2026-12-12"
     },
     "en/history": {
       "baseline": {
@@ -1025,8 +1053,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "db1b999960354b3cb4c1e5b6fc17d2c0b4aec032734f38db3fd2fc0ac336bf99",
-      "updated": "2026-11-18"
+      "fingerprint": "af8adecb1e840a1c6b8c472a9c18b9890910324c03cf260c0d76689ed436a84e",
+      "updated": "2026-12-12"
     },
     "en/index": {
       "baseline": {

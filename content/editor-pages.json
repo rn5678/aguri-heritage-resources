@@ -61,6 +61,21 @@
         "title": "চৈতন্যপুর: শৈলেশ্বরের মেলা থেকে মাথরুণের বিদ্যালয়",
         "description": "পূর্ব বর্ধমানের শৈলেশ্বরের মেলা, রায়চৌধুরী পরিবার ও মাথরুণ এবং মাজিগ্রামের সঙ্গে যোগ।"
       }
+    },
+    {
+      "id": "durgagram-datta-book-review",
+      "type": "article",
+      "section": "history",
+      "en": {
+        "label": "Durgagram book review",
+        "title": "What the Durgagram Dattas Tell Us About Aguri History",
+        "description": "Subrata Datta’s account of a family displaced by the Bargi raids, its rise through grain credit, and the village life around its ponds."
+      },
+      "bn": {
+        "label": "দুর্গাগ্রামের বই-আলোচনা",
+        "title": "দুর্গাগ্রামের দত্ত পরিবার থেকে আগুরিদের ইতিহাস সম্পর্কে কী জানা যায়",
+        "description": "সুব্রত দত্তের বইয়ের আলোকে বর্গি হানায় ভিটেছাড়া হওয়া, ধান ধার দিয়ে সমৃদ্ধি এবং পুকুর ঘিরে দুর্গাগ্রামের গ্রামজীবন।"
+      }
     }
   ]
 }

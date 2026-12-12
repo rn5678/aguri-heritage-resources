@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760" role="img" aria-labelledby="places-map-title places-map-desc" lang="bn" class="places-map-svg">
 <title id="places-map-title">বর্ধমানের কেন্দ্রভূমি: নদী ও শহর</title>
-<desc id="places-map-desc">জেলার সরকারি মানচিত্র অনুসারে আঞ্চলিক দিকনির্দেশক বিন্যাস। উত্তর-পূর্বে কাটোয়ার কাছে অজয় ভাগীরথীতে মিশেছে। বর্ধমান দামোদরের কাছে; তার পূর্বদিকে ভাগীরথীর তীরে কালনা। উত্তরে বীরভূম, পশ্চিমে পশ্চিম বর্ধমান, দক্ষিণ-পশ্চিমে বাঁকুড়া ও দক্ষিণে হুগলি। প্রশাসনিক বা সমাজের বসতির সীমানা দেখানো হয়নি। নির্দিষ্ট মাপে আঁকা নয়।</desc>
+<desc id="places-map-desc">জেলার সরকারি মানচিত্র অনুসারে আঞ্চলিক দিকনির্দেশক বিন্যাস। উত্তর-পূর্বে কাটোয়ার কাছে অজয় ভাগীরথীতে মিশেছে। বর্ধমান দামোদরের কাছে; তার পূর্বদিকে ভাগীরথীর তীরে কালনা। উত্তরে বীরভূম, পশ্চিমে পশ্চিম বর্ধমান, দক্ষিণ-পশ্চিমে বাঁকুড়া ও দক্ষিণে হুগলি। প্রশাসনিক বা সমাজের বসতির সীমানা দেখানো হয়নি। নির্দিষ্ট মাপে আঁকা নয়। কাটোয়ার দক্ষিণে দুর্গাগ্রাম চিহ্নিত।</desc>
 <defs>
   <clipPath id="map-river-extent"><rect x="0" y="100" width="960" height="580"/></clipPath>
   <radialGradient id="map-wash"><stop offset="0" stop-color="#d5ddc9" stop-opacity=".46"/><stop offset="1" stop-color="#d5ddc9" stop-opacity="0"/></radialGradient>
@@ -30,6 +30,7 @@
 <text class="map-river-label" x="412" y="577" text-anchor="middle" transform="rotate(16 412 577)">দামোদর</text>
 <text class="map-river-label" x="902" y="380" text-anchor="middle" transform="rotate(90 902 380)">ভাগীরথী–হুগলি</text>
 <circle cx="651.7" cy="204.7" r="10" fill="#f7f5ed" stroke="#995132" stroke-width="1.2"/><circle cx="651.7" cy="204.7" r="4.5" fill="#995132"/><text x="626" y="177" class="map-town" text-anchor="end">কাটোয়া</text>
+<g id="durgagram-pin"><circle cx="648" cy="249" r="7" fill="#f7f5ed" stroke="#273d35" stroke-width="2"/><circle cx="648" cy="249" r="3" fill="#273d35"/><text x="630" y="255" class="map-town" text-anchor="end">দুর্গাগ্রাম</text></g>
 <circle cx="466.1" cy="498.7" r="10" fill="#f7f5ed" stroke="#995132" stroke-width="1.2"/><circle cx="466.1" cy="498.7" r="4.5" fill="#995132"/><text x="464" y="474" class="map-town" text-anchor="end">বর্ধমান</text>
 <circle cx="811.2" cy="504.5" r="10" fill="#f7f5ed" stroke="#995132" stroke-width="1.2"/><circle cx="811.2" cy="504.5" r="4.5" fill="#995132"/><text x="793" y="481" class="map-town" text-anchor="end">কালনা</text>
 <path d="M49 698H911" stroke="#d8dacf" stroke-width="1"/>
