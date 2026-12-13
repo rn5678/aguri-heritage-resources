@@ -292,6 +292,10 @@ def build():
  for lang,items in (('en',en_descriptors),('bn',localized_descriptors)):
   if len({key for key,*_ in items})!=len(items):raise ValueError(f'Duplicate {lang} website page addresses')
  shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
+ # Book readers are separately linked editions, not top-level editorial pages.
+ for language, prefix in (('en',''), ('bn','bn')):
+  reader = ROOT/'content'/'book-readers'/language
+  shutil.copytree(reader, OUT/prefix/'durgagram-datta-book', dirs_exist_ok=True)
  # The notification service worker must sit at the root to control every page.
  shutil.copyfile(ROOT/'push'/'sw.js',OUT/'sw.js')
  # Keep Bing ownership verification available at the website root on every rebuild.

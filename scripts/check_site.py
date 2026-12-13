@@ -62,6 +62,8 @@ def destination(page,ref):
  if not target.exists() and not target.suffix:target=target.with_suffix('.html')
  return target.resolve()
 docs={p:Doc(p.read_text()) for p in ROOT.rglob('*.html')}
+reader_directories = {'en': ROOT/'durgagram-datta-book', 'bn': ROOT/'bn'/'durgagram-datta-book'}
+editorial_docs = {p:d for p,d in docs.items() if p.parent not in reader_directories.values()}
 errors=[]
 def check_modification_date(value,context):
  if value is None:return
@@ -91,8 +93,35 @@ for p,d in docs.items():
   if not dest.exists():errors.append(f'{p.name}: missing {ref}')
   if u.fragment and dest in docs and unquote(u.fragment) not in docs[dest].ids:
    errors.append(f'{p.name}: missing anchor {ref}')
-# Bilingual pages need matching editions; explicit English-only pages must not advertise one.
-for p,d in docs.items():
+# Book links and anchors are already checked above. Each reader has its own
+# page/paragraph structure (the Bengali original has no translators' note).
+reader_chapters = set()
+for language, directory in reader_directories.items():
+ edition = {p:d for p,d in docs.items() if p.parent == directory}
+ names = {p.name for p in edition}
+ chapters = {name for name in names if re.fullmatch(r"\d{2}-.+\.html", name)}
+ if len(chapters) != 24 or not {'index.html', 'subject-index.html'}.issubset(names):
+  errors.append(f'{language}: incomplete Durgagram book reader')
+ if reader_chapters and chapters != reader_chapters:
+  errors.append(f'{language}: Durgagram chapter routes differ across editions')
+ reader_chapters = chapters
+ for p, d in edition.items():
+  if d.lang != language or 'noindex' not in (d.meta.get('robots') or ''):
+   errors.append(f'{p}: reader language or indexing policy is incorrect')
+  if not any(ref.endswith('durgagram-datta-family-' + ('english' if language=='en' else 'bengali') + '.pdf') for ref in d.refs):
+   errors.append(f'{p}: Durgagram reader PDF link is missing')
+ landing=edition.get(directory/'index.html')
+ if landing and not chapters.issubset(landing.refs):
+  errors.append(f'{language}: Durgagram contents does not link all chapters')
+ subject=edition.get(directory/'subject-index.html')
+ if subject and sum(urlsplit(ref).path in chapters and bool(urlsplit(ref).fragment)
+                    for ref in subject.refs) < 24:
+  errors.append(f'{language}: Durgagram index does not link to enough chapter passages')
+ review=directory.parent/'durgagram-datta-book-review.html'
+ if review not in docs or 'durgagram-datta-book/index.html' not in docs[review].refs:
+  errors.append(f'{language}: Durgagram reader is not linked from its review')
+# Bilingual editorial pages need matching editions; explicit English-only pages must not advertise one.
+for p,d in editorial_docs.items():
  expected='bn' if p.parent.name=='bn' else 'en'
  if d.lang!=expected:errors.append(f'{p}: wrong language {d.lang}')
  english_only=p.stem in ENGLISH_ONLY_KEYS
@@ -128,11 +157,11 @@ for lang,suffix,folder in [('en','',''),('bn','-bn','bn')]:
 sitemap=ET.parse(ROOT/'sitemap.xml')
 sitemap_ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 locations=[e.text for e in sitemap.iter(sitemap_ns+'loc')]
-expected_urls={canonical(p.stem,d.lang) for p,d in docs.items() if p.stem not in ('404','review')}
+expected_urls={canonical(p.stem,d.lang) for p,d in editorial_docs.items() if p.stem not in ('404','review')}
 if len(locations)!=len(set(locations)) or set(locations)!=expected_urls:errors.append('Sitemap does not match editorial pages')
 history=json.loads((ROOT.parent/'content/page-history.json').read_text())['pages']
 expected_dates={canonical(p.stem,d.lang):history.get(f'{d.lang}/{p.stem}',{}).get('updated')
-                for p,d in docs.items() if p.stem not in ('404','review')}
+                for p,d in editorial_docs.items() if p.stem not in ('404','review')}
 for entry in sitemap.iter(sitemap_ns+'url'):
  url=entry.findtext(sitemap_ns+'loc')
  lastmod=entry.findtext(sitemap_ns+'lastmod')
@@ -149,7 +178,7 @@ if indexnow_key:
   key_file=ROOT/(indexnow_key+'.txt')
   if not key_file.is_file() or key_file.read_text().strip()!=indexnow_key:errors.append('Published IndexNow key file differs from its configured key')
 public_titles={};public_descriptions={}
-for p,d in docs.items():
+for p,d in editorial_docs.items():
  if p.stem in ('404','review'):
   if d.canonicals or d.alternates or 'noindex' not in d.meta.get('robots',''):errors.append(f'{p}: 404 must be noindex without canonical/hreflang')
   continue
