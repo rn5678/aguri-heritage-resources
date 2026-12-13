@@ -801,8 +801,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "32cc64a30f46ce2f16f047ba96a5d915e03a9d9a566af71ce49c8c03282ec83b",
-      "updated": "2026-11-18"
+      "fingerprint": "d209fff0ca66efb7af3ef3e78d8ed3ba4d5691b572b16abc9f557b4d1fe757ed",
+      "updated": "2026-12-13"
     },
     "en/about": {
       "baseline": {
@@ -1577,8 +1577,8 @@
         ]
       },
       "date_basis": "editorial-content-change",
-      "fingerprint": "9267758bf9bde3ca11d5e3320a88010b82c7e7e8bea841e8fb817927fcbfa217",
-      "updated": "2026-11-18"
+      "fingerprint": "9fd982033e4ccd3109d5c0e7b8f1faea5322be5ac86994a767ea79745dc18995",
+      "updated": "2026-12-13"
     }
   },
   "policy": "Editorial update dates, not original publication dates. Initial dates use the latest modification time of the listed authored sources in Asia/Kolkata. Later editorial changes use the date detected by a build; unchanged content and shared template or style changes retain the date.",
