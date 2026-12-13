@@ -30,6 +30,7 @@ SITE = 'https://aguri-heritage.in/'
 API = f'https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/pages/projects/{PROJECT}'
 DEPLOYMENT_ID = re.compile(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}')
 POLL_SECONDS = 180
+HEALTH_CHECK_USER_AGENT = 'AguriHeritage-ProductionReadiness/1.0'
 
 
 class DeployError(ValueError):
@@ -164,7 +165,13 @@ class Deployment:
             failures = {}
             for name, path in (('contributions', '/api/config'), ('contact', '/api/contact/config')):
                 url = SITE.rstrip('/') + path
-                request = Request(url, headers={'Accept': 'application/json', 'Cache-Control': 'no-cache'})
+                # Identify our first-party probe explicitly. The generic
+                # Python-urllib identity is rejected at the Cloudflare edge.
+                request = Request(url, headers={
+                    'Accept': 'application/json',
+                    'Cache-Control': 'no-cache',
+                    'User-Agent': HEALTH_CHECK_USER_AGENT,
+                })
                 try:
                     with urlopen(request, timeout=10) as response:
                         body = response.read(16385)

@@ -29,6 +29,49 @@ def project_record(canonical=None):
             }}, 'canonical_deployment': canonical or {}}
 
 
+class LiveReadinessTests(unittest.TestCase):
+    def setUp(self):
+        self.urls = [deploy.SITE.rstrip('/') + path
+                     for path in ('/api/config', '/api/contact/config')]
+
+    @staticmethod
+    def response(url, payload, status=200):
+        response = Mock(status=status)
+        response.geturl.return_value = url
+        response.read.return_value = json.dumps(payload).encode()
+        context = Mock()
+        context.__enter__ = Mock(return_value=response)
+        context.__exit__ = Mock(return_value=False)
+        return context
+
+    def test_readiness_probe_uses_explicit_first_party_user_agent(self):
+        with patch.object(deploy, 'urlopen', side_effect=[
+                self.response(url, {'available': True}) for url in self.urls]) as open_url:
+            deploy.Deployment.verify_live_health(None)
+        requests = [call.args[0] for call in open_url.call_args_list]
+        self.assertEqual([request.full_url for request in requests], self.urls)
+        for request in requests:
+            headers = {key.lower(): value for key, value in request.header_items()}
+            self.assertEqual(request.get_method(), 'GET')
+            self.assertEqual(headers['user-agent'], 'AguriHeritage-ProductionReadiness/1.0')
+            self.assertEqual(headers['accept'], 'application/json')
+            self.assertNotIn('authorization', headers)
+            self.assertNotIn('cookie', headers)
+
+    def test_explicit_probe_still_fails_on_unready_or_redirected_forms(self):
+        replies = [
+            self.response(self.urls[0], {'available': False, 'readiness': 'storage'}),
+            self.response(deploy.SITE, {'available': True}),
+        ] * 3
+        with patch.object(deploy, 'urlopen', side_effect=replies) as open_url, \
+             patch.object(deploy.time, 'sleep'):
+            with self.assertRaises(deploy.DeployError) as error:
+                deploy.Deployment.verify_live_health(None)
+        self.assertEqual(error.exception.readiness,
+                         {'contributions': 'storage', 'contact': 'unavailable'})
+        self.assertEqual(open_url.call_count, 6)
+
+
 class DeployFromGitHubTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
