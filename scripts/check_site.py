@@ -120,6 +120,15 @@ for language, directory in reader_directories.items():
  review=directory.parent/'durgagram-datta-book-review.html'
  if review not in docs or 'durgagram-datta-book/index.html' not in docs[review].refs:
   errors.append(f'{language}: Durgagram reader is not linked from its review')
+ # The reader is intentionally monolingual; switching the site's
+ # language in the editorial review is separate from book navigation.
+ other='bn' if language=='en' else 'en'
+ for p,d in [*edition.items(), *(([(review, docs[review])]) if review in docs else [])]:
+  for ref in d.refs:
+   target=destination(p,ref)
+   if target and (reader_directories[other] in target.parents or
+                  target.name=='durgagram-datta-family-'+('bengali' if other=='bn' else 'english')+'.pdf'):
+    errors.append(f'{p}: unexpected link to the other language book edition: {ref}')
 # Bilingual editorial pages need matching editions; explicit English-only pages must not advertise one.
 for p,d in editorial_docs.items():
  expected='bn' if p.parent.name=='bn' else 'en'
