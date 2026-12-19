@@ -75,3 +75,12 @@ html[lang=bn] .people-heading-portrait figcaption{font-size:17px;line-height:1.7
 .profile-scene-provenance{display:block;margin-top:6px;font-size:12px;line-height:1.75;color:var(--muted)}
 html[lang=bn] .profile-scene-caption{font-family:var(--bn);line-height:1.8}
 html[lang=bn] .profile-scene-provenance{font-size:13px;line-height:1.9}
+
+/* Documentary photographs inside the Sahana biography. */
+.profile-documentary-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:26px 0;break-inside:avoid}
+.profile-documentary-gallery figure{min-width:0;margin:0}
+.profile-documentary-gallery img{display:block;width:100%;height:auto}
+.profile-documentary-gallery figcaption,.profile-documentary-gallery .profile-documentary-credit{font-size:.88em;line-height:1.65}
+.profile-documentary-gallery figcaption{margin-top:7px}
+.profile-documentary-gallery .profile-documentary-credit{grid-column:1/-1;margin:0}
+@media(max-width:560px){.profile-documentary-gallery{grid-template-columns:minmax(0,1fr)}}
