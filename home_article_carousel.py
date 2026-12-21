@@ -113,7 +113,7 @@ def render_spotlight(lang, fixed):
         elif key=='durgagram-datta-book-review':
             credit='ছবি: সুব্রত দত্তের বই থেকে' if lang=='bn' else 'Photo from Subrata Datta’s book'
             illustration=f'<span class="spotlight-illustration-credit">{e(credit)}</span>'
-        elif key=='origins':
+        elif key in ('origins','burdwan-fever'):
             credit='চিত্রায়ণ' if lang=='bn' else 'Illustration'
             illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
         load='loading="lazy"' if index else 'fetchpriority="high"'

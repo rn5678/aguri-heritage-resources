@@ -423,3 +423,12 @@ html[lang=bn] .share-link{font-size:15px}
 .origins-article #three-phase-infographic figcaption strong,.origins-article #three-phase-infographic figcaption span{display:block}
 .origins-article .data-table{overflow:auto}
 @media(max-width:700px){.origins-article .phase-grid{grid-template-columns:1fr}.origins-article .history-timeline>div{grid-template-columns:1fr;gap:4px}}
+
+/* Burdwan Fever: preserve the dimensions of the source illustrations. */
+.burdwan-fever-article figure{margin:32px 0}
+.burdwan-fever-article figure img{display:block;width:100%;height:auto}
+.burdwan-fever-article figcaption{padding:9px 0;font-size:.9rem;color:var(--muted)}
+.burdwan-fever-article .data-table:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.burdwan-fever-article table{width:100%;border-collapse:collapse}
+.burdwan-fever-article caption{padding:10px;text-align:left;font-weight:600}
+.burdwan-fever-article td,.burdwan-fever-article th{padding:10px;vertical-align:top;border-top:1px solid var(--line);text-align:left}

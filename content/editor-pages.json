@@ -76,6 +76,21 @@
         "title": "দুর্গাগ্রামের দত্ত পরিবার থেকে আগুরিদের ইতিহাস সম্পর্কে কী জানা যায়",
         "description": "সুব্রত দত্তের বইয়ের আলোকে বর্গি হানায় ভিটেছাড়া হওয়া, ধান ধার দিয়ে সমৃদ্ধি এবং পুকুর ঘিরে দুর্গাগ্রামের গ্রামজীবন।"
       }
+    },
+    {
+      "id": "burdwan-fever",
+      "type": "article",
+      "section": "history",
+      "en": {
+        "label": "Burdwan Fever",
+        "title": "Burdwan Fever and the Struggle for Survival",
+        "description": "Burdwan’s nineteenth-century fever epidemic tested livelihoods, access to relief and the survival of Aguri households."
+      },
+      "bn": {
+        "label": "বর্ধমানের জ্বর",
+        "title": "বর্ধমানের জ্বর ও বেঁচে থাকার সংগ্রাম",
+        "description": "ঊনবিংশ শতকের বর্ধমানের জ্বরের মহামারি আগুরি পরিবারের জীবিকা, ত্রাণ পাওয়ার সুযোগ ও বেঁচে থাকার সামর্থ্যকে কঠিন পরীক্ষায় ফেলেছিল।"
+      }
     }
   ]
 }
