@@ -3,7 +3,7 @@ import sys
 import unittest
 from html.parser import HTMLParser
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from home_article_carousel import articles,render,render_spotlight,spotlight_article,article_link,teasers,ROOT
+from home_article_carousel import articles,render,render_spotlight,spotlight_article,spotlight_articles,article_link,teasers,ROOT
 from build import PAGES
 class CarouselTests(unittest.TestCase):
  def test_all_editorial_articles_and_profiles_in_both_editions(self):
@@ -15,8 +15,10 @@ class CarouselTests(unittest.TestCase):
    for key,title,image in articles(lang,PAGES):
     self.assertTrue(title);self.assertTrue((ROOT/image).is_file())
    out=render(lang,PAGES)
-   self.assertEqual(out.count('data-home-article-slide'),len(en))
-   self.assertEqual(out.count(' hidden'),len(en)-2) # all except three cards, plus controls
+   featured={x[0] for x in spotlight_articles(articles(lang,PAGES))}
+   self.assertEqual(out.count('data-home-article-slide'),len(en)-len(featured))
+   self.assertEqual(out.count(' hidden'),len(en)-len(featured)-2) # three visible cards, plus controls
+   for key in featured:self.assertNotIn(f'data-article-id="{key}"',out)
    self.assertNotIn('story-text',out)
    for restored in ('story-grid home-article-track','class="story-body"','class="story-link"','carousel-controls home-article-controls'):
     self.assertIn(restored,out)
@@ -49,7 +51,7 @@ class CarouselTests(unittest.TestCase):
     self.assertTrue(lines[key].strip())
     self.assertNotIn('\n',lines[key])
     self.assertEqual(lines[key],curated[key][lang])
-   self.assertEqual(render(lang,PAGES).count('class="home-article-teaser"'),len(rows))
+   self.assertEqual(render(lang,PAGES).count('class="home-article-teaser"'),len(rows)-len(spotlight_articles(rows)))
   fake={'pages':[{'id':'future-story','en':{'description':'A new story'},'bn':{'description':'একটি নতুন গল্প'}}]}
   with patch('home_article_carousel.load_registry',return_value=fake):
    self.assertEqual(teasers('bn',PAGES)['future-story'],'একটি নতুন গল্প')
@@ -66,12 +68,21 @@ class CarouselTests(unittest.TestCase):
    hero=render_spotlight(lang,PAGES)
    self.assertEqual(hero.count('data-home-spotlight'),1)
    self.assertNotIn('data-home-article-carousel',hero)
-   self.assertNotIn('<button',hero)
+   self.assertEqual(hero.count('data-spotlight-slide'),2)
+   self.assertEqual(hero.count(' hidden inert'),1)
+   self.assertIn('data-home-controls hidden',hero)
+   for key in ('origins','durgagram-datta-book-review'):
+    self.assertIn(f'data-article-id="{key}"',hero)
+    self.assertNotIn(f'data-article-id="{key}"',render(lang,PAGES))
+   title=next(row[1] for row in articles(lang,PAGES) if row[0]=='origins')
+   self.assertIn(title,hero)
   sample=[('old','Old','x'),('new','New','y')]
   history={'en/old':{'baseline':{'date':'2025-01-01'},'updated':'2027-01-01'},'en/new':{'baseline':{'date':'2026-01-01'}}}
   self.assertEqual(spotlight_article(sample,history,{'article_id':None})[0],'new')
   self.assertEqual(spotlight_article(sample,history,{'article_id':'old'})[0],'old')
   with self.assertRaises(ValueError):spotlight_article(sample,history,{'article_id':'invalid'})
+  self.assertEqual(spotlight_articles(sample,history,{'article_id':'old','additional_article_ids':['new','old','new']}),sample)
+  with self.assertRaises(ValueError):spotlight_articles(sample,history,{'article_id':'old','additional_article_ids':['invalid']})
  def test_chaitanyapur_spotlight_uses_credited_illustration(self):
   from unittest.mock import patch
   with patch('home_article_carousel.spotlight_article',return_value=('chaitanyapur','Chaitanyapur','assets/places/chaitanyapur-connections.svg')):
@@ -87,7 +98,7 @@ class CarouselTests(unittest.TestCase):
    for lang in ('en','bn'):
     self.assertIn('data-article-id="durgagram-datta-book-review"',render_spotlight(lang,PAGES))
   css=(ROOT/'assets/homepage-hero-carousel.css').read_text()
-  self.assertIn('data-article-id="durgagram-datta-book-review"] .home-spotlight-link img{object-fit:cover;object-position:50% 82%}',css)
+  self.assertIn('data-article-id="durgagram-datta-book-review"] img{object-fit:cover;object-position:50% 82%}',css)
   self.assertIn('object-fit:contain;background:#f4f1e9',css)
  def test_english_only_reading_targets_are_explicit_in_bengali(self):
   self.assertEqual(article_link('translation-electricity','bn'),('../translation-electricity.html',' hreflang="en"'))

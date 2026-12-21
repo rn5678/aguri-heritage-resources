@@ -1,4 +1,7 @@
 {
   "article_id": "durgagram-datta-book-review",
-  "selection": "Default: newest eligible article by its first recorded publication date in page-history baseline, not its last edit. Set article_id to an eligible article slug for an explicit monthly editorial choice. Both editions use the same identity."
+  "selection": "The lead is the explicit monthly editorial choice (or newest eligible first publication). Additional article IDs rotate with the lead and are excluded from the middle story carousel. Both editions use the same identities.",
+  "additional_article_ids": [
+    "origins"
+  ]
 }

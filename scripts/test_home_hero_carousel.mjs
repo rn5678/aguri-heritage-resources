@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 const source = readFileSync(new URL('../assets/homepage-hero-carousel.js', import.meta.url), 'utf8');
 
-function setup(motion = false, width = 375, lang = 'en') {
+function setup(motion = false, width = 375, lang = 'en', spotlight = false) {
   function element(dataset = {}) {
     const listeners = new Map();
     return {
@@ -42,7 +42,7 @@ function setup(motion = false, width = 375, lang = 'en') {
   const document = element();
   document.documentElement = { lang };
   document.hidden = false;
-  document.querySelector = () => root;
+  document.querySelector = selector => selector === (spotlight ? '[data-home-spotlight]' : '[data-home-article-carousel]') ? root : null;
   const preference = element();
   preference.matches = motion;
   const desktop = element(), tablet = element();
@@ -168,4 +168,36 @@ test('status uses edition digits and Pause/Play text follows explicit state', ()
   assert.equal(c.pauseText.textContent, 'Play');
   c.resize(599);
   assert.equal(c.status.textContent, '৪ / ৪');
+});
+
+
+test('spotlight always shows one card including desktop and tablet widths and wraps', () => {
+  const c = setup(false, 1440, 'en', true);
+  assert.deepEqual(c.visible(), [0]);
+  assert.equal(c.status.textContent, '1 / 4');
+  c.tick();
+  assert.deepEqual(c.visible(), [1]);
+  c.resize(768);
+  assert.deepEqual(c.visible(), [1]);
+  c.previous.send('click');
+  c.previous.send('click');
+  assert.deepEqual(c.visible(), [3]);
+  c.next.send('click');
+  assert.deepEqual(c.visible(), [0]);
+});
+
+test('spotlight pauses for keyboard focus, reduced motion and page visibility', () => {
+  const c = setup(true, 1440, 'bn', true);
+  assert.equal(c.running(), false);
+  assert.equal(c.status.textContent, '১ / ৪');
+  c.pause.send('click');
+  c.tick();
+  assert.deepEqual(c.visible(), [1]);
+  c.root.send('focusin');
+  assert.equal(c.running(), false);
+  c.root.send('focusout');
+  assert.equal(c.running(), true);
+  c.document.hidden = true;
+  c.document.send('visibilitychange');
+  assert.equal(c.running(), false);
 });
