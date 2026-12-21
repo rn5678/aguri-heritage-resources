@@ -107,4 +107,16 @@ class CarouselTests(unittest.TestCase):
   css=(ROOT/'assets/homepage-hero-carousel.css').read_text()
   for rule in ('aspect-ratio:4/3','repeat(3,minmax(0,1fr))','max-width:899px','max-width:599px',':focus-within'):
    self.assertIn(rule,css)
+
+ def test_burdwan_fever_uses_focal_cover_in_both_carousels(self):
+  from history_hero import IMAGES
+  image = IMAGES['burdwan-fever']
+  self.assertEqual((image['width'], image['height'], image['image_fit']), (1600, 630, 'cover'))
+  self.assertEqual(image['file'], 'assets/burdwan-fever/railway-embankment.jpg')
+  home_css = (ROOT/'assets/homepage-hero-carousel.css').read_text()
+  hist_css = (ROOT/'assets/history-hero.css').read_text()
+  self.assertIn('[data-article-id="burdwan-fever"] img{object-fit:cover;object-position:70% 50%}',home_css)
+  self.assertIn('[href="burdwan-fever.html"] .history-hero-media--cover img { object-position: 70% 50%; }',hist_css)
+  for lang in ('en','bn'):
+   self.assertIn('data-article-id="burdwan-fever" href="burdwan-fever.html"',render_spotlight(lang,PAGES))
 if __name__=='__main__':unittest.main()

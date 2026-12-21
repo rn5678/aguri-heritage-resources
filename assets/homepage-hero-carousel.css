@@ -3,6 +3,8 @@
 .hero-art .home-spotlight-link img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#f4f1e9}
 /* Fill this landscape frame with the portrait photo; keep the palms and pond in view. */
 .hero-art.home-spotlight .home-spotlight-link[data-article-id="durgagram-datta-book-review"] img{object-fit:cover;object-position:50% 82%}
+/* Crop the original Burdwan panorama only in Spotlight, keeping the train in view. */
+.hero-art.home-spotlight .home-spotlight-link[data-article-id="burdwan-fever"] img{object-fit:cover;object-position:70% 50%}
 .spotlight-label{position:absolute;top:18px;left:18px;background:#263b30;color:white;padding:9px 12px;font-size:11px;letter-spacing:.08em;line-height:1.4}
 .home-article-title{position:absolute;inset:auto 0 0;padding:50px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:var(--serif);font-size:clamp(19px,2.1vw,29px);line-height:1.22;text-shadow:0 1px 2px #000}
 
