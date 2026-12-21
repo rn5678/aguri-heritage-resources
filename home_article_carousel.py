@@ -81,27 +81,59 @@ def article_link(key, lang):
     return key+'.html', ''
 
 
+def spotlight_articles(rows, history=None, config=None):
+    """Return the current monthly feature followed by its curated companions."""
+    if config is None:
+        config=json.loads((ROOT/'content/home-spotlight.json').read_text())
+    lead=spotlight_article(rows,history,config)
+    by_id={row[0]:row for row in rows}
+    selected=[lead]
+    for key in config.get('additional_article_ids',[]):
+        if key not in by_id:
+            raise ValueError('Spotlight companion is not an eligible article: '+key)
+        if key not in {row[0] for row in selected}:
+            selected.append(by_id[key])
+    return selected
+
+
 def render_spotlight(lang, fixed):
-    key,title,image=spotlight_article(articles(lang,fixed)); e=lambda s:escape(s,quote=True)
-    href,extra=article_link(key,lang)
-    label='Spotlight of the Month' if lang=='en' else 'এ মাসের বিশেষ পাঠ'
-    line=teasers(lang,fixed).get(key,title)
-    illustration=''
-    if key=='chaitanyapur':
-        image='assets/places/chaitanyapur-spotlight.webp'
-        credit='চিত্রায়ণ' if lang=='bn' else 'Illustration'
-        illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
-    elif key=="durgagram-datta-book-review":
-        credit = "ছবি: সুব্রত দত্তের বই থেকে" if lang=="bn" else "Photo from Subrata Datta’s book"
-        illustration = f'<span class="spotlight-illustration-credit">{e(credit)}</span>'
-    return (f'<div class="hero-art home-spotlight" data-home-spotlight data-article-id="{key}">'
-            f'<a class="home-spotlight-link" href="{href}"{extra}><img src="{e(image)}" width="800" height="600" alt="" fetchpriority="high" decoding="async">'
-            f'<span class="spotlight-label">{label}</span>{illustration}<span class="home-article-title">{e(title)}'
-            f'<span class="home-article-teaser">{e(line)}</span></span></a></div>')
+    rows=spotlight_articles(articles(lang,fixed)); e=lambda s:escape(s,quote=True)
+    lines=teasers(lang,fixed)
+    labels=('Spotlight of the Month','Previous spotlight','Next spotlight','Pause','Play') if lang=='en' else ('এ মাসের বিশেষ পাঠ','আগের বিশেষ পাঠ','পরের বিশেষ পাঠ','বিরতি','চালু করুন')
+    multiple=len(rows)>1
+    out=[f'<div class="hero-art home-spotlight" data-home-spotlight data-pause-label="{labels[3]}" data-play-label="{labels[4]}" role="region" aria-roledescription="carousel" aria-label="{labels[0]}"><div class="home-spotlight-track" id="spotlight-track">']
+    for index,(key,title,image) in enumerate(rows):
+        href,extra=article_link(key,lang)
+        line=lines.get(key,title)
+        illustration=''
+        if key=='chaitanyapur':
+            image='assets/places/chaitanyapur-spotlight.webp'
+            credit='চিত্রায়ণ' if lang=='bn' else 'Illustration'
+            illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
+        elif key=='durgagram-datta-book-review':
+            credit='ছবি: সুব্রত দত্তের বই থেকে' if lang=='bn' else 'Photo from Subrata Datta’s book'
+            illustration=f'<span class="spotlight-illustration-credit">{e(credit)}</span>'
+        elif key=='origins':
+            credit='চিত্রায়ণ' if lang=='bn' else 'Illustration'
+            illustration=f'<span class="spotlight-illustration-credit">{credit}</span>'
+        load='loading="lazy"' if index else 'fetchpriority="high"'
+        hidden=' hidden inert' if index else ''
+        out.append(f'<a class="home-spotlight-link" data-spotlight-slide data-article-id="{key}" href="{href}"{extra}{hidden}><img src="{e(image)}" width="800" height="600" alt="" {load} decoding="async">'
+                   f'<span class="spotlight-label">{labels[0]}</span>{illustration}<span class="home-article-title">{e(title)}'
+                   f'<span class="home-article-teaser">{e(line)}</span></span></a>')
+    out.append('</div>')
+    if multiple:
+        out.append(f'<div class="spotlight-controls" data-home-controls hidden><span class="spotlight-counter" data-home-status aria-live="off"></span>'
+                   f'<button type="button" data-home-prev aria-label="{labels[1]}" aria-controls="spotlight-track">←</button>'
+                   f'<button type="button" data-home-pause aria-label="{labels[3]}" aria-controls="spotlight-track"><span data-home-pause-icon aria-hidden="true">Ⅱ</span></button>'
+                   f'<button type="button" data-home-next aria-label="{labels[2]}" aria-controls="spotlight-track">→</button></div>')
+    out.append('</div>')
+    return ''.join(out)
 
 
 def render(lang, fixed):
-    rows=articles(lang, fixed); lines=teasers(lang, fixed); e=lambda s:escape(s,quote=True)
+    all_rows=articles(lang,fixed); featured={row[0] for row in spotlight_articles(all_rows)}
+    rows=[row for row in all_rows if row[0] not in featured]; lines=teasers(lang, fixed); e=lambda s:escape(s,quote=True)
     labels=('Every history begins with a story.','Previous articles','Next articles','Pause','Play') if lang=='en' else ('একটি গল্প থেকেই ইতিহাসের শুরু।','আগের প্রবন্ধগুলি','পরের প্রবন্ধগুলি','বিরতি','চালু করুন')
     eyebrow='Origins. People. Places. Everyday life.' if lang=='en' else 'উৎপত্তি। মানুষ। জনপদ। দৈনন্দিন জীবন।'
     subhead='Discover the stories that connect us.<br>Follow what interests you.' if lang=='en' else 'যে গল্পগুলি আমাদের যুক্ত করে। আপনার আগ্রহের সূত্র ধরে এগিয়ে চলুন।'

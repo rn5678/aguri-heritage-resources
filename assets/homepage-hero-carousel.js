@@ -1,8 +1,8 @@
 (() => {
-  const carousel = document.querySelector('[data-home-article-carousel]');
+  function init(carousel, spotlight = false) {
   if (!carousel) return;
 
-  const slides = [...carousel.querySelectorAll('[data-home-article-slide]')];
+  const slides = [...carousel.querySelectorAll(spotlight ? '[data-spotlight-slide]' : '[data-home-article-slide]')];
   const previous = carousel.querySelector('[data-home-prev]');
   const next = carousel.querySelector('[data-home-next]');
   const pause = carousel.querySelector('[data-home-pause]');
@@ -23,7 +23,7 @@
   let focused = carousel.contains(document.activeElement);
   let timer;
 
-  const visibleCount = () => Math.min(slides.length, desktop.matches ? 3 : tablet.matches ? 2 : 1);
+  const visibleCount = () => Math.min(slides.length, spotlight ? 1 : desktop.matches ? 3 : tablet.matches ? 2 : 1);
 
   function show(target, preserveFocus = false) {
     index = (target + slides.length) % slides.length;
@@ -137,4 +137,7 @@
     if (control) control.hidden = false;
   }
   schedule();
+  }
+  init(document.querySelector('[data-home-article-carousel]'));
+  init(document.querySelector('[data-home-spotlight]'), true);
 })();

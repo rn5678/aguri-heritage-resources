@@ -2,7 +2,7 @@
 .home-spotlight-link{position:absolute;inset:0;display:block;color:white!important;text-decoration:none}
 .hero-art .home-spotlight-link img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#f4f1e9}
 /* Fill this landscape frame with the portrait photo; keep the palms and pond in view. */
-.hero-art.home-spotlight[data-article-id="durgagram-datta-book-review"] .home-spotlight-link img{object-fit:cover;object-position:50% 82%}
+.hero-art.home-spotlight .home-spotlight-link[data-article-id="durgagram-datta-book-review"] img{object-fit:cover;object-position:50% 82%}
 .spotlight-label{position:absolute;top:18px;left:18px;background:#263b30;color:white;padding:9px 12px;font-size:11px;letter-spacing:.08em;line-height:1.4}
 .home-article-title{position:absolute;inset:auto 0 0;padding:50px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:var(--serif);font-size:clamp(19px,2.1vw,29px);line-height:1.22;text-shadow:0 1px 2px #000}
 
@@ -25,5 +25,15 @@
 
 .spotlight-illustration-credit{position:absolute;top:18px;right:18px;padding:5px 8px;background:#263b30;color:#fff;font-size:11px;line-height:1.35}
 @media(max-width:599px){.spotlight-illustration-credit{top:12px;right:12px}}
-@media(max-width:900px){.home-spotlight[data-article-id="durgagram-datta-book-review"] .spotlight-illustration-credit{top:59px;left:18px;right:auto}}
-@media(max-width:599px){.home-spotlight[data-article-id="durgagram-datta-book-review"] .spotlight-illustration-credit{top:53px;left:12px}}
+@media(max-width:900px){.home-spotlight-link[data-article-id="durgagram-datta-book-review"] .spotlight-illustration-credit{top:59px;left:18px;right:auto}}
+@media(max-width:599px){.home-spotlight-link[data-article-id="durgagram-datta-book-review"] .spotlight-illustration-credit{top:53px;left:12px}}
+
+/* Spotlight rotates independently of the middle three-story carousel. */
+.home-spotlight-track{position:absolute;inset:0}
+.home-spotlight-link[hidden],.spotlight-controls[hidden]{display:none!important}
+.home-spotlight:has(.spotlight-controls:not([hidden])) .home-article-title{padding-bottom:67px}
+.spotlight-controls{position:absolute;right:16px;bottom:13px;z-index:2;display:flex;gap:5px;align-items:center;color:#fff;font-family:var(--sans);font-size:12px}
+.spotlight-counter{padding:0 7px;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+.spotlight-controls button{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.8);border-radius:2px;background:#263b30;color:#fff;font-size:19px;cursor:pointer}
+.spotlight-controls button:hover{background:#41614b}.spotlight-controls button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:599px){.spotlight-controls{right:12px;bottom:10px}.spotlight-controls button{width:36px;height:36px}.home-spotlight:has(.spotlight-controls:not([hidden])) .home-article-title{padding-bottom:57px;font-size:clamp(16px,5vw,22px)}}
