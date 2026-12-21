@@ -25,7 +25,7 @@ OUT = ROOT / 'site'
 PAGES = [
  ('index','Home','Aguri Heritage','Discover the history, culture, places and people of the Aguri / Ugra Kshatriya community of West Bengal.'),
  ('history','History','The Aguris through history','Origins, land, social change and the community’s place in Bengal’s history.'),
- ('origins','Origins','The Making of the Aguris: From the Ugra Kshatriyas of Rarh to the Nagadees of Burdwan','Three historical phases of settlement, military service and community formation in western Bengal.'),
+ ('origins','Origins','The Making of the Aguris: Rarh, Agra and the Burdwan Raj','Three historical phases of settlement, military service and community formation in western Bengal.'),
  ('bangsha-parichay-aguri-origins','Family histories','Reading the Bangsha Parichay','What Bengal’s lineage books reveal about Aguri origins, family memory and belonging in Rarh.'),
  ('aguris-recognition','Search for recognition','Aguris and the Search for Recognition','Status, marriage and belonging in Bengal'),
  ('aguri-jotedars-dar-patnidars','The Missing Middle','The Missing Middle','Aguri Jotedars, Dar-Patnidars and the Making of Rural Power in the Burdwan Raj'),
