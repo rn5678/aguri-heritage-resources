@@ -8,6 +8,7 @@
 .history-hero-media { display: flex; flex-direction: column; margin: 0; min-width: 0; background: #e8e0cd; color: #4a493d; }
 .history-hero-media img { display: block; width: 100%; height: 280px; min-height: 0; object-fit: cover; }
 .history-hero-media--contain img { object-fit: contain; padding: 20px; }
+.history-hero-link[href="burdwan-fever.html"] .history-hero-media--cover img { object-position: 70% 50%; }
 .history-hero-media figcaption { padding: 11px 18px; font-size: 11px; line-height: 1.65; letter-spacing: .01em; }
 .history-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 32px; min-width: 0; }
 .history-hero-kicker { margin: 0 0 18px; color: #e5b68d; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.7; }
