@@ -16,7 +16,7 @@ TITLES = {
  'en': {
   'index': 'Aguri & Ugra Kshatriya Heritage — History, Culture & People',
   'history': 'Aguri History — Origins, Land & Social Change',
-  'origins': 'Aguri Origins — From Nagadee to Jotedar',
+  'origins': 'Aguri Origins — Rarh, Agra and the Nagadees',
   'culture': 'Aguri Culture — Customs, Learning & Community Life',
   'aguris-today': 'Aguris Today — Land, Mobility & Community Life',
   'geography': 'Aguris in Rarh Bengal — Bardhaman & Neighbouring Districts',
@@ -31,7 +31,7 @@ TITLES = {
  'bn': {
   'index': 'আগুরী ও উগ্রক্ষত্রিয় সমাজের ইতিহাস — আগুরী ঐতিহ্য',
   'history': 'আগুরীদের ইতিহাস — উৎপত্তি, ভূমি ও সামাজিক পরিবর্তন',
-  'origins': 'আগুরীদের উৎপত্তি — নগদী থেকে জোতদার',
+  'origins': 'আগুরীদের উৎপত্তি — রাঢ়, আগ্রা ও নগদী',
   'culture': 'আগুরী সংস্কৃতি — রীতিনীতি, শিক্ষা ও সমাজজীবন',
   'aguris-today': 'আজকের আগুরীরা — জমি, অভিবাসন ও সমাজজীবন',
   'geography': 'রাঢ়বঙ্গে আগুরীরা — বর্ধমান ও পার্শ্ববর্তী অঞ্চল',

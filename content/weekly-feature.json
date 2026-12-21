@@ -22,16 +22,16 @@
     },
     "origins": {
       "en": {
-        "category": "History · The Nagadee connection",
-        "intro_html": "How did soldiers of the Burdwan Raj become cultivators and landholders? Explore the case linking the Aguris to the cash-paid Nagadee forces, through historical research and an illustrated timeline.",
+        "category": "History · Three phases of community formation",
+        "intro_html": "Explore the making of the Aguris through older Rarh lineages, Mughal-era migration and recruitment, and the Burdwan Raj’s Nagadees, with an illustrated timeline.",
         "link_label": "Explore their origins",
-        "title": "From Nagadee to Jotedar"
+        "title": "The Making of the Aguris"
       },
       "bn": {
-        "category": "ইতিহাস · নগদী যোগসূত্র",
-        "intro_html": "বর্ধমান রাজের সৈন্যরা কীভাবে কৃষক ও ভূস্বামী হয়ে উঠলেন? ঐতিহাসিক গবেষণা ও সচিত্র কালপঞ্জির সাহায্যে আগুরীদের সঙ্গে নগদ বেতনভোগী নগদী বাহিনীর সম্পর্কের যুক্তি অনুসরণ করুন।",
+        "category": "ইতিহাস · জনগোষ্ঠী গঠনের তিন পর্ব",
+        "intro_html": "পুরনো রাঢ়ের বংশধারা, মুঘল যুগের অভিবাসন ও সৈন্য নিয়োগ এবং বর্ধমান রাজের নগদী বাহিনীর ভিত্তিতে আগুরী সমাজের গড়ে ওঠার সচিত্র কালপঞ্জি পড়ুন।",
         "link_label": "উৎপত্তির ইতিহাস পড়ুন",
-        "title": "নগদী থেকে জোতদার"
+        "title": "আগুরী সমাজের গড়ে ওঠা"
       }
     },
     "aguris-today": {
