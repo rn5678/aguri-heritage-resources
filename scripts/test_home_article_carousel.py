@@ -68,10 +68,11 @@ class CarouselTests(unittest.TestCase):
    hero=render_spotlight(lang,PAGES)
    self.assertEqual(hero.count('data-home-spotlight'),1)
    self.assertNotIn('data-home-article-carousel',hero)
-   self.assertEqual(hero.count('data-spotlight-slide'),2)
-   self.assertEqual(hero.count(' hidden inert'),1)
+   selected=spotlight_articles(articles(lang,PAGES))
+   self.assertEqual(hero.count('data-spotlight-slide'),len(selected))
+   self.assertEqual(hero.count(' hidden inert'),len(selected)-1)
    self.assertIn('data-home-controls hidden',hero)
-   for key in ('origins','durgagram-datta-book-review'):
+   for key in ('origins','durgagram-datta-book-review','burdwan-fever'):
     self.assertIn(f'data-article-id="{key}"',hero)
     self.assertNotIn(f'data-article-id="{key}"',render(lang,PAGES))
    title=next(row[1] for row in articles(lang,PAGES) if row[0]=='origins')

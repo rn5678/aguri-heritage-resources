@@ -68,6 +68,8 @@ IMAGES['aguris-freedom-struggle'] = {'file': 'assets/aguri-freedom-struggle/cove
 # Documentary photograph for the working-lives story in History's carousel.
 IMAGES['aguri-working-lives-colonial-india'] = {'file': 'assets/history/old-court-house-street-calcutta.jpg', 'width': 2266, 'height': 1579, 'alt_en': 'Old Court House Street in Calcutta.', 'alt_bn': 'কলকাতার ওল্ড কোর্ট হাউস স্ট্রিট।', 'caption_en': 'Old Court House Street, Calcutta. Bourne & Shepherd; reproduced in Thacker’s Guide to Calcutta (1906). Public domain, via Wikimedia Commons.', 'caption_bn': 'কলকাতার ওল্ড কোর্ট হাউস স্ট্রিট। আলোকচিত্র: বোর্ন অ্যান্ড শেফার্ড; Thacker’s Guide to Calcutta (১৯০৬)-এ পুনর্মুদ্রিত। পাবলিক ডোমেইন, উইকিমিডিয়া কমন্স।', 'image_fit': 'contain'}
 
+IMAGES['burdwan-fever'] = {'file': 'assets/burdwan-fever/railway-embankment.jpg', 'width': 1600, 'height': 630, 'alt_en': 'Illustration of a steam train on a railway embankment in a flooded Bengal landscape, with village houses nearby.', 'alt_bn': 'প্লাবিত বাংলার ভূদৃশ্যে রেলবাঁধের উপর বাষ্পচালিত ট্রেন এবং পাশে গ্রামের ঘরবাড়ির কল্পচিত্র।', 'caption_en': 'Contemporary illustration · A railway embankment in the Bengal floodplain.', 'caption_bn': 'সমকালীন কল্পচিত্র · বাংলার প্লাবনভূমিতে রেলপথের বাঁধ।', 'image_fit': 'contain'}
+
 LABELS = {
  'en': {'carousel':'carousel','slide':'slide','pause':'Pause rotation','resume':'Resume rotation',
         'reduced':'Auto-rotation off: reduced motion','previous':'Previous story','next':'Next story',
